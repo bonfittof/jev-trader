@@ -231,6 +231,7 @@ def main():
             if a.observe:mt5_feed(e,a.symbol,a.seconds)
             else:
                 for i,(t,b,ask) in enumerate(replay_file(a.replay),1):
+                    if a.training and t<1704067200000:raise ValueError("ML replay must start on or after 2024-01-01 UTC")
                     e.tick(t,b,ask)
                     if i%1000==0:e.flush()
                     if a.limit and i>=a.limit:break
