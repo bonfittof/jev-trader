@@ -20,7 +20,7 @@ I test sono tecnici con simulatore, non prove di redditività.
   e riserva slippage. Rischio aggregato stimato non oltre EUR 6,
   subordinato al margine residuo dei freni. Stop e target sul server, target almeno pari al
   rischio stimato dopo costi. Margine complessivo stimato non oltre EUR 150.
-- Stop a nuove entrate dopo EUR 15 di calo rispetto al riferimento
+- Stop a nuove entrate dopo EUR 30 di calo rispetto al riferimento
   giornaliero (UTC), EUR 60 di drawdown da picco osservato o dal capitale
   iniziale. Il riferimento giornaliero si aggiorna alla prima osservazione
   del giorno, non retroattivamente; non usare un terminale condiviso.
@@ -61,5 +61,6 @@ I test sono tecnici con simulatore, non prove di redditività.
     python -m unittest discover -s gold -p "test_mt5*.py" -v
     python gold/paper_bot.py --self-test
 
-9 test del bridge + 20 dell'executor. Test di integrazione MT5 reale,
-commissioni, latenza e dashboard sono ancora da effettuare.
+9 test del bridge + 21 dell'executor + 6 della dashboard. Test di
+integrazione MT5 reale, commissioni, latenza e verifica grafica iPad
+sono ancora da effettuare. Per la dashboard vedere MT5_DASHBOARD.md.
