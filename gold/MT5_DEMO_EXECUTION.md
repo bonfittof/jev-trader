@@ -12,8 +12,8 @@ I test sono tecnici con simulatore, non prove di redditività.
   36/120 su M15, H1, H4 e D1. Adattamento di research04 a candele broker
   chiuse; non è lo stesso modello ML né una strategia con rendimento validato.
 - Nuova entrata soltanto su nuovo segnale, tra 07:00 e 20:00 UTC e con spread
-  e quotazioni freschi. Nessuna riapertura forzata; non è una strategia di
-  micro-target da 0,50–2 EUR. I risultati storici non giustificano quel target.
+  e quotazioni freschi. Nessuna riapertura forzata; il profilo base non è una strategia di
+  micro-target da 0,50–2 EUR. Il profilo dinamico sperimentale è separato (MT5_EXIT_ENGINE.md). I risultati storici non giustificano quel target.
 - Fino a due posizioni contemporanee su conto hedging (una su netting),
   nella stessa direzione e su segnali distinti, massimo 10 tentativi giornalieri,
   lotto minimo; rischio stimato non oltre EUR 3 incluso costo stimato
@@ -27,8 +27,8 @@ I test sono tecnici con simulatore, non prove di redditività.
 - I limiti sono **stime e freni a nuove entrate**, non garanzia di perdita
   massima. Gap, slippage, costi, disconnessioni o operazioni esterne possono
   superarli. Non c'è chiusura forzata a fine sessione o dopo uno stop del bot;
-  le posizioni restano sul broker con SL/TP. Nessuna gestione attiva della
-  posizione oltre SL/TP in questa fase.
+  le posizioni restano sul broker con SL/TP. La gestione dinamica è opt-in
+  tramite --dynamic-exit (solo demo Hedge).
 - Il registro SQLite impedisce doppio invio sulla stessa candela. Un esito
   incerto o una riconciliazione incongruente blocca nuovi ordini fino a
   verifica manuale. Non cancellare il registro per ripartire.
@@ -61,6 +61,6 @@ I test sono tecnici con simulatore, non prove di redditività.
     python -m unittest discover -s gold -p "test_mt5*.py" -v
     python gold/paper_bot.py --self-test
 
-9 test del bridge + 21 dell'executor + 6 della dashboard. Test di
+9 test del bridge + 21 dell'executor + 6 della dashboard + 12 dell'Exit Engine. Test di
 integrazione MT5 reale, commissioni, latenza e verifica grafica iPad
 sono ancora da effettuare. Per la dashboard vedere MT5_DASHBOARD.md.
