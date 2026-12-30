@@ -1,0 +1,1507 @@
+[
+  {
+    "file": "2024_04.parquet",
+    "ticks": 4058725,
+    "begin": "2024-04-01 00:00:00+00:00",
+    "end": "2024-04-30 23:00:00+00:00",
+    "results": {
+      "base/standard": {
+        "n": 9,
+        "pnl": -6.158,
+        "win": 3,
+        "gross_win": 9.2606,
+        "gross_loss": 15.4186,
+        "dd": 9.8029,
+        "days": 22,
+        "goal40": 0,
+        "positive_days": 3,
+        "negative_days": 3,
+        "active_days": 6,
+        "exits": {
+          "sl": 6,
+          "tp": 3
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 432,
+          "spread_or_stale": 16
+        },
+        "signals": 37,
+        "signal_failures": {
+          "risk_over_cap": 27
+        },
+        "halt": false
+      },
+      "base/dynamic": {
+        "n": 9,
+        "pnl": -7.7662,
+        "win": 3,
+        "gross_win": 4.8354,
+        "gross_loss": 12.6016,
+        "dd": 8.5331,
+        "days": 22,
+        "goal40": 0,
+        "positive_days": 2,
+        "negative_days": 4,
+        "active_days": 6,
+        "exits": {
+          "sl": 3,
+          "timeout_45m": 2,
+          "trailing_sl": 1,
+          "m5_reversal": 2,
+          "tp": 1
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 432,
+          "spread_or_stale": 16
+        },
+        "signals": 37,
+        "signal_failures": {
+          "risk_over_cap": 27
+        },
+        "halt": false
+      },
+      "stress/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 22,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 576,
+          "spread_or_stale": 16
+        },
+        "signals": 37,
+        "signal_failures": {
+          "net_reward_below_risk": 13,
+          "risk_over_cap": 31
+        },
+        "halt": false
+      },
+      "stress/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 22,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 576,
+          "spread_or_stale": 16
+        },
+        "signals": 37,
+        "signal_failures": {
+          "net_reward_below_risk": 13,
+          "risk_over_cap": 31
+        },
+        "halt": false
+      },
+      "margin20/standard": {
+        "n": 9,
+        "pnl": -6.158,
+        "win": 3,
+        "gross_win": 9.2606,
+        "gross_loss": 15.4186,
+        "dd": 9.8029,
+        "days": 22,
+        "goal40": 0,
+        "positive_days": 3,
+        "negative_days": 3,
+        "active_days": 6,
+        "exits": {
+          "sl": 6,
+          "tp": 3
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 432,
+          "spread_or_stale": 16
+        },
+        "signals": 37,
+        "signal_failures": {
+          "risk_over_cap": 27
+        },
+        "halt": false
+      },
+      "margin20/dynamic": {
+        "n": 9,
+        "pnl": -7.7662,
+        "win": 3,
+        "gross_win": 4.8354,
+        "gross_loss": 12.6016,
+        "dd": 8.5331,
+        "days": 22,
+        "goal40": 0,
+        "positive_days": 2,
+        "negative_days": 4,
+        "active_days": 6,
+        "exits": {
+          "sl": 3,
+          "timeout_45m": 2,
+          "trailing_sl": 1,
+          "m5_reversal": 2,
+          "tp": 1
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 432,
+          "spread_or_stale": 16
+        },
+        "signals": 37,
+        "signal_failures": {
+          "risk_over_cap": 27
+        },
+        "halt": false
+      }
+    }
+  },
+  {
+    "file": "2024_10.parquet",
+    "ticks": 4264310,
+    "begin": "2024-10-01 00:00:00+00:00",
+    "end": "2024-10-31 23:55:00+00:00",
+    "results": {
+      "base/standard": {
+        "n": 27,
+        "pnl": -16.4694,
+        "win": 9,
+        "gross_win": 27.2076,
+        "gross_loss": 43.677,
+        "dd": 24.2725,
+        "days": 23,
+        "goal40": 0,
+        "positive_days": 5,
+        "negative_days": 9,
+        "active_days": 14,
+        "exits": {
+          "sl": 18,
+          "tp": 9
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 272
+        },
+        "signals": 44,
+        "signal_failures": {
+          "risk_over_cap": 17
+        },
+        "halt": false
+      },
+      "base/dynamic": {
+        "n": 27,
+        "pnl": -5.0522,
+        "win": 14,
+        "gross_win": 17.0757,
+        "gross_loss": 22.1279,
+        "dd": 10.3588,
+        "days": 23,
+        "goal40": 0,
+        "positive_days": 5,
+        "negative_days": 9,
+        "active_days": 14,
+        "exits": {
+          "timeout_45m": 9,
+          "trailing_sl": 10,
+          "sl": 6,
+          "tp": 2
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 272
+        },
+        "signals": 44,
+        "signal_failures": {
+          "risk_over_cap": 17
+        },
+        "halt": false
+      },
+      "stress/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 23,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 704
+        },
+        "signals": 44,
+        "signal_failures": {
+          "risk_over_cap": 24,
+          "net_reward_below_risk": 26
+        },
+        "halt": false
+      },
+      "stress/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 23,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 704
+        },
+        "signals": 44,
+        "signal_failures": {
+          "risk_over_cap": 24,
+          "net_reward_below_risk": 26
+        },
+        "halt": false
+      },
+      "margin20/standard": {
+        "n": 27,
+        "pnl": -16.4694,
+        "win": 9,
+        "gross_win": 27.2076,
+        "gross_loss": 43.677,
+        "dd": 24.2725,
+        "days": 23,
+        "goal40": 0,
+        "positive_days": 5,
+        "negative_days": 9,
+        "active_days": 14,
+        "exits": {
+          "sl": 18,
+          "tp": 9
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 272
+        },
+        "signals": 44,
+        "signal_failures": {
+          "risk_over_cap": 17
+        },
+        "halt": false
+      },
+      "margin20/dynamic": {
+        "n": 27,
+        "pnl": -5.0522,
+        "win": 14,
+        "gross_win": 17.0757,
+        "gross_loss": 22.1279,
+        "dd": 10.3588,
+        "days": 23,
+        "goal40": 0,
+        "positive_days": 5,
+        "negative_days": 9,
+        "active_days": 14,
+        "exits": {
+          "timeout_45m": 9,
+          "trailing_sl": 10,
+          "sl": 6,
+          "tp": 2
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 272
+        },
+        "signals": 44,
+        "signal_failures": {
+          "risk_over_cap": 17
+        },
+        "halt": false
+      }
+    }
+  },
+  {
+    "file": "2025_03.parquet",
+    "ticks": 4385357,
+    "begin": "2025-03-02 23:05:00+00:00",
+    "end": "2025-03-31 23:55:00+00:00",
+    "results": {
+      "base/standard": {
+        "n": 8,
+        "pnl": -14.7753,
+        "win": 1,
+        "gross_win": 3.7358,
+        "gross_loss": 18.5111,
+        "dd": 15.3925,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 1,
+        "negative_days": 6,
+        "active_days": 7,
+        "exits": {
+          "sl": 7,
+          "tp": 1
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 592
+        },
+        "signals": 45,
+        "signal_failures": {
+          "risk_over_cap": 37
+        },
+        "halt": false
+      },
+      "base/dynamic": {
+        "n": 8,
+        "pnl": -5.4815,
+        "win": 4,
+        "gross_win": 5.2922,
+        "gross_loss": 10.7737,
+        "dd": 8.6255,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 4,
+        "negative_days": 3,
+        "active_days": 7,
+        "exits": {
+          "sl": 4,
+          "timeout_45m": 2,
+          "trailing_sl": 2
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 592
+        },
+        "signals": 45,
+        "signal_failures": {
+          "risk_over_cap": 37
+        },
+        "halt": false
+      },
+      "stress/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 720
+        },
+        "signals": 45,
+        "signal_failures": {
+          "risk_over_cap": 43,
+          "net_reward_below_risk": 6
+        },
+        "halt": false
+      },
+      "stress/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 720
+        },
+        "signals": 45,
+        "signal_failures": {
+          "risk_over_cap": 43,
+          "net_reward_below_risk": 6
+        },
+        "halt": false
+      },
+      "margin20/standard": {
+        "n": 8,
+        "pnl": -14.7753,
+        "win": 1,
+        "gross_win": 3.7358,
+        "gross_loss": 18.5111,
+        "dd": 15.3925,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 1,
+        "negative_days": 6,
+        "active_days": 7,
+        "exits": {
+          "sl": 7,
+          "tp": 1
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 592
+        },
+        "signals": 45,
+        "signal_failures": {
+          "risk_over_cap": 37
+        },
+        "halt": false
+      },
+      "margin20/dynamic": {
+        "n": 8,
+        "pnl": -5.4815,
+        "win": 4,
+        "gross_win": 5.2922,
+        "gross_loss": 10.7737,
+        "dd": 8.6255,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 4,
+        "negative_days": 3,
+        "active_days": 7,
+        "exits": {
+          "sl": 4,
+          "timeout_45m": 2,
+          "trailing_sl": 2
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 592
+        },
+        "signals": 45,
+        "signal_failures": {
+          "risk_over_cap": 37
+        },
+        "halt": false
+      }
+    }
+  },
+  {
+    "file": "2025_08.parquet",
+    "ticks": 3617968,
+    "begin": "2025-08-01 00:00:00+00:00",
+    "end": "2025-08-31 23:55:00+00:00",
+    "results": {
+      "base/standard": {
+        "n": 8,
+        "pnl": 13.2065,
+        "win": 6,
+        "gross_win": 18.5478,
+        "gross_loss": 5.3413,
+        "dd": 6.674,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 4,
+        "negative_days": 1,
+        "active_days": 5,
+        "exits": {
+          "sl": 2,
+          "tp": 6
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 224
+        },
+        "signals": 22,
+        "signal_failures": {
+          "risk_over_cap": 14
+        },
+        "halt": false
+      },
+      "base/dynamic": {
+        "n": 8,
+        "pnl": 9.9718,
+        "win": 7,
+        "gross_win": 12.2638,
+        "gross_loss": 2.2921,
+        "dd": 2.9236,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 4,
+        "negative_days": 1,
+        "active_days": 5,
+        "exits": {
+          "m5_reversal": 1,
+          "trailing_sl": 5,
+          "tp": 2
+        },
+        "blocks": {
+          "lot_risk_cost_or_margin": 224
+        },
+        "signals": 22,
+        "signal_failures": {
+          "risk_over_cap": 14
+        },
+        "halt": false
+      },
+      "stress/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 352
+        },
+        "signals": 22,
+        "signal_failures": {
+          "risk_over_cap": 18,
+          "net_reward_below_risk": 7
+        },
+        "halt": false
+      },
+      "stress/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 352
+        },
+        "signals": 22,
+        "signal_failures": {
+          "risk_over_cap": 18,
+          "net_reward_below_risk": 7
+        },
+        "halt": false
+      },
+      "margin20/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 352
+        },
+        "signals": 22,
+        "signal_failures": {
+          "margin_over_cap": 22,
+          "risk_over_cap": 14
+        },
+        "halt": false
+      },
+      "margin20/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 352
+        },
+        "signals": 22,
+        "signal_failures": {
+          "margin_over_cap": 22,
+          "risk_over_cap": 14
+        },
+        "halt": false
+      }
+    }
+  },
+  {
+    "file": "2026_02.parquet",
+    "ticks": 7954502,
+    "begin": "2026-02-01 23:00:00+00:00",
+    "end": "2026-02-27 21:55:00+00:00",
+    "results": {
+      "base/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 20,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 528
+        },
+        "signals": 33,
+        "signal_failures": {
+          "risk_over_cap": 33
+        },
+        "halt": false
+      },
+      "base/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 20,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 528
+        },
+        "signals": 33,
+        "signal_failures": {
+          "risk_over_cap": 33
+        },
+        "halt": false
+      },
+      "stress/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 20,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 528
+        },
+        "signals": 33,
+        "signal_failures": {
+          "risk_over_cap": 33
+        },
+        "halt": false
+      },
+      "stress/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 20,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 528
+        },
+        "signals": 33,
+        "signal_failures": {
+          "risk_over_cap": 33
+        },
+        "halt": false
+      },
+      "margin20/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 20,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 528
+        },
+        "signals": 33,
+        "signal_failures": {
+          "risk_over_cap": 33,
+          "margin_over_cap": 33
+        },
+        "halt": false
+      },
+      "margin20/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 20,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 528
+        },
+        "signals": 33,
+        "signal_failures": {
+          "risk_over_cap": 33,
+          "margin_over_cap": 33
+        },
+        "halt": false
+      }
+    }
+  },
+  {
+    "file": "2026_05.parquet",
+    "ticks": 6009943,
+    "begin": "2026-05-01 00:00:00+00:00",
+    "end": "2026-05-31 23:55:00+00:00",
+    "results": {
+      "base/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 288
+        },
+        "signals": 18,
+        "signal_failures": {
+          "risk_over_cap": 18
+        },
+        "halt": false
+      },
+      "base/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 288
+        },
+        "signals": 18,
+        "signal_failures": {
+          "risk_over_cap": 18
+        },
+        "halt": false
+      },
+      "stress/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 288
+        },
+        "signals": 18,
+        "signal_failures": {
+          "risk_over_cap": 18
+        },
+        "halt": false
+      },
+      "stress/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 288
+        },
+        "signals": 18,
+        "signal_failures": {
+          "risk_over_cap": 18
+        },
+        "halt": false
+      },
+      "margin20/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 288
+        },
+        "signals": 18,
+        "signal_failures": {
+          "risk_over_cap": 18,
+          "margin_over_cap": 18
+        },
+        "halt": false
+      },
+      "margin20/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 288
+        },
+        "signals": 18,
+        "signal_failures": {
+          "risk_over_cap": 18,
+          "margin_over_cap": 18
+        },
+        "halt": false
+      }
+    }
+  },
+  {
+    "file": "2026_07.parquet",
+    "ticks": 6730768,
+    "begin": "2026-07-01 00:00:00+00:00",
+    "end": "2026-07-31 20:55:00+00:00",
+    "results": {
+      "base/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 23,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 240
+        },
+        "signals": 15,
+        "signal_failures": {
+          "risk_over_cap": 15
+        },
+        "halt": false
+      },
+      "base/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 23,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 240
+        },
+        "signals": 15,
+        "signal_failures": {
+          "risk_over_cap": 15
+        },
+        "halt": false
+      },
+      "stress/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 23,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 240
+        },
+        "signals": 15,
+        "signal_failures": {
+          "risk_over_cap": 15
+        },
+        "halt": false
+      },
+      "stress/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 23,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 240
+        },
+        "signals": 15,
+        "signal_failures": {
+          "risk_over_cap": 15
+        },
+        "halt": false
+      },
+      "margin20/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 23,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 240
+        },
+        "signals": 15,
+        "signal_failures": {
+          "risk_over_cap": 15,
+          "margin_over_cap": 15
+        },
+        "halt": false
+      },
+      "margin20/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 23,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 240
+        },
+        "signals": 15,
+        "signal_failures": {
+          "risk_over_cap": 15,
+          "margin_over_cap": 15
+        },
+        "halt": false
+      }
+    }
+  },
+  {
+    "file": "2026_08.parquet",
+    "ticks": 6480887,
+    "begin": "2026-08-02 22:00:00+00:00",
+    "end": "2026-08-31 23:55:00+00:00",
+    "results": {
+      "base/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 16
+        },
+        "signals": 1,
+        "signal_failures": {
+          "risk_over_cap": 1
+        },
+        "halt": false
+      },
+      "base/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 16
+        },
+        "signals": 1,
+        "signal_failures": {
+          "risk_over_cap": 1
+        },
+        "halt": false
+      },
+      "stress/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 16
+        },
+        "signals": 1,
+        "signal_failures": {
+          "risk_over_cap": 1
+        },
+        "halt": false
+      },
+      "stress/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 16
+        },
+        "signals": 1,
+        "signal_failures": {
+          "risk_over_cap": 1
+        },
+        "halt": false
+      },
+      "margin20/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 16
+        },
+        "signals": 1,
+        "signal_failures": {
+          "risk_over_cap": 1,
+          "margin_over_cap": 1
+        },
+        "halt": false
+      },
+      "margin20/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 21,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 16
+        },
+        "signals": 1,
+        "signal_failures": {
+          "risk_over_cap": 1,
+          "margin_over_cap": 1
+        },
+        "halt": false
+      }
+    }
+  },
+  {
+    "file": "2026_09.parquet",
+    "ticks": 3388937,
+    "begin": "2026-09-01 00:00:00+00:00",
+    "end": "2026-09-15 23:55:00+00:00",
+    "results": {
+      "base/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 11,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 144
+        },
+        "signals": 9,
+        "signal_failures": {
+          "risk_over_cap": 9
+        },
+        "halt": false
+      },
+      "base/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 11,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 144
+        },
+        "signals": 9,
+        "signal_failures": {
+          "risk_over_cap": 9
+        },
+        "halt": false
+      },
+      "stress/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 11,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 144
+        },
+        "signals": 9,
+        "signal_failures": {
+          "risk_over_cap": 9
+        },
+        "halt": false
+      },
+      "stress/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 11,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 144
+        },
+        "signals": 9,
+        "signal_failures": {
+          "risk_over_cap": 9
+        },
+        "halt": false
+      },
+      "margin20/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 11,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 144
+        },
+        "signals": 9,
+        "signal_failures": {
+          "risk_over_cap": 9,
+          "margin_over_cap": 9
+        },
+        "halt": false
+      },
+      "margin20/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 11,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "lot_risk_cost_or_margin": 144
+        },
+        "signals": 9,
+        "signal_failures": {
+          "risk_over_cap": 9,
+          "margin_over_cap": 9
+        },
+        "halt": false
+      }
+    }
+  },
+  {
+    "file": "jan24.parquet",
+    "ticks": 2346574,
+    "begin": "2024-01-01 23:05:00+00:00",
+    "end": "2024-01-31 23:55:00+00:00",
+    "results": {
+      "base/standard": {
+        "n": 2,
+        "pnl": -0.0228,
+        "win": 1,
+        "gross_win": 2.0936,
+        "gross_loss": 2.1164,
+        "dd": 3.397,
+        "days": 22,
+        "goal40": 0,
+        "positive_days": 1,
+        "negative_days": 1,
+        "active_days": 2,
+        "exits": {
+          "sl": 1,
+          "tp": 1
+        },
+        "blocks": {
+          "spread_or_stale": 32,
+          "lot_risk_cost_or_margin": 19
+        },
+        "signals": 5,
+        "signal_failures": {
+          "risk_over_cap": 1,
+          "net_reward_below_risk": 1
+        },
+        "halt": false
+      },
+      "base/dynamic": {
+        "n": 2,
+        "pnl": -1.6466,
+        "win": 1,
+        "gross_win": 0.2545,
+        "gross_loss": 1.9011,
+        "dd": 3.1817,
+        "days": 22,
+        "goal40": 0,
+        "positive_days": 1,
+        "negative_days": 1,
+        "active_days": 2,
+        "exits": {
+          "m5_reversal": 1,
+          "timeout_45m": 1
+        },
+        "blocks": {
+          "spread_or_stale": 32,
+          "lot_risk_cost_or_margin": 19
+        },
+        "signals": 5,
+        "signal_failures": {
+          "risk_over_cap": 1,
+          "net_reward_below_risk": 1
+        },
+        "halt": false
+      },
+      "stress/standard": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 22,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "spread_or_stale": 32,
+          "lot_risk_cost_or_margin": 48
+        },
+        "signals": 5,
+        "signal_failures": {
+          "net_reward_below_risk": 2,
+          "risk_over_cap": 1
+        },
+        "halt": false
+      },
+      "stress/dynamic": {
+        "n": 0,
+        "pnl": 0.0,
+        "win": 0,
+        "gross_win": 0,
+        "gross_loss": 0,
+        "dd": 0.0,
+        "days": 22,
+        "goal40": 0,
+        "positive_days": 0,
+        "negative_days": 0,
+        "active_days": 0,
+        "exits": {},
+        "blocks": {
+          "spread_or_stale": 32,
+          "lot_risk_cost_or_margin": 48
+        },
+        "signals": 5,
+        "signal_failures": {
+          "net_reward_below_risk": 2,
+          "risk_over_cap": 1
+        },
+        "halt": false
+      },
+      "margin20/standard": {
+        "n": 2,
+        "pnl": -0.0228,
+        "win": 1,
+        "gross_win": 2.0936,
+        "gross_loss": 2.1164,
+        "dd": 3.397,
+        "days": 22,
+        "goal40": 0,
+        "positive_days": 1,
+        "negative_days": 1,
+        "active_days": 2,
+        "exits": {
+          "sl": 1,
+          "tp": 1
+        },
+        "blocks": {
+          "spread_or_stale": 32,
+          "lot_risk_cost_or_margin": 19
+        },
+        "signals": 5,
+        "signal_failures": {
+          "risk_over_cap": 1,
+          "net_reward_below_risk": 1
+        },
+        "halt": false
+      },
+      "margin20/dynamic": {
+        "n": 2,
+        "pnl": -1.6466,
+        "win": 1,
+        "gross_win": 0.2545,
+        "gross_loss": 1.9011,
+        "dd": 3.1817,
+        "days": 22,
+        "goal40": 0,
+        "positive_days": 1,
+        "negative_days": 1,
+        "active_days": 2,
+        "exits": {
+          "m5_reversal": 1,
+          "timeout_45m": 1
+        },
+        "blocks": {
+          "spread_or_stale": 32,
+          "lot_risk_cost_or_margin": 19
+        },
+        "signals": 5,
+        "signal_failures": {
+          "risk_over_cap": 1,
+          "net_reward_below_risk": 1
+        },
+        "halt": false
+      }
+    }
+  }
+]
