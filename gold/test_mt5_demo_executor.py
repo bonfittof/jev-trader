@@ -9,6 +9,7 @@ def candidate(*args): return 1,1.,BAR,"test_signal"
 
 class Fake:
     ACCOUNT_TRADE_MODE_DEMO=0
+    ACCOUNT_MARGIN_MODE_RETAIL_HEDGING=2
     SYMBOL_TRADE_EXECUTION_REQUEST=0
     SYMBOL_TRADE_EXECUTION_INSTANT=1
     ORDER_TYPE_BUY=0
@@ -19,7 +20,7 @@ class Fake:
     TRADE_RETCODE_DONE=10009
     def __init__(self):
         self.a=NS(login=1,server="Demo",trade_mode=0,currency="EUR",
-                  equity=3000.,balance=3000.,trade_allowed=True,trade_expert=True,margin_free=3000.)
+                  equity=3000.,balance=3000.,trade_allowed=True,trade_expert=True,margin_free=3000.,margin=0.,margin_mode=2)
         self.t=NS(connected=True,trade_allowed=True)
         self.q=NS(bid=2000.,ask=2000.1,time_msc=NOW*1000)
         self.pos=();self.sent=0;self.reject=False;self.check_fail=False;self.margin=20.;self.factor=1.
@@ -38,7 +39,7 @@ class Fake:
     def order_send(self,req):
         self.sent+=1
         if self.reject:return None
-        self.pos=(NS(symbol=req["symbol"],magic=MAGIC,volume=req["volume"],sl=req["sl"],tp=req["tp"],type=req["type"],price_open=req["price"]),)
+        self.pos+= (NS(ticket=self.sent,symbol=req["symbol"],magic=MAGIC,volume=req["volume"],sl=req["sl"],tp=req["tp"],type=req["type"],price_open=req["price"]),)
         return NS(retcode=self.TRADE_RETCODE_DONE)
 
 class Tests(unittest.TestCase):
@@ -51,10 +52,37 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.run_step()["status"],"PREVIEW");self.assertEqual(self.api.sent,0)
     def test_demo_order_and_dedup(self):
         self.assertEqual(self.run_step(True)["status"],"DEMO_ORDER_CONFIRMED")
-        self.assertEqual(self.run_step(True)["reason"],"position_open")
+        self.assertEqual(self.run_step(True)["reason"],"signal_already_submitted")
         self.api.pos=()
         self.assertEqual(self.run_step(True)["reason"],"signal_already_submitted")
         self.assertEqual(self.api.sent,1)
+    def next_step(self, delta=300):
+        now=NOW+delta
+        self.api.q.time_msc=now*1000
+        return self.executor(True).step("XAUUSD",now,lambda *a:(1,1.,BAR+delta,"new_signal"))
+    def test_two_positions_then_limit(self):
+        self.assertEqual(self.run_step(True)["status"],"DEMO_ORDER_CONFIRMED")
+        self.assertEqual(self.next_step()["status"],"DEMO_ORDER_CONFIRMED")
+        self.assertEqual(len(self.api.pos),2)
+        self.assertEqual(self.next_step(600)["reason"],"position_limit")
+        self.assertEqual(self.api.sent,2)
+    def test_netting_one_position(self):
+        self.run_step(True)
+        self.api.a.margin_mode=0
+        self.assertEqual(self.next_step()["reason"],"second_position_requires_hedging")
+        self.assertEqual(self.api.sent,1)
+    def test_headroom_reserved(self):
+        self.run_step(True)
+        self.api.a.equity=2987.
+        self.assertIn(self.next_step()["reason"],("aggregate_risk_brake","minimum_lot_or_cost_exceeds_limits"))
+        self.assertEqual(self.api.sent,1)
+    def test_daily_attempt_limit_ten(self):
+        _,day=self.ledger.risk(self.api.a,NOW)
+        for i in range(9):
+            self.assertTrue(self.ledger.claim(i,day));self.ledger.confirm(i)
+        self.assertGreater(self.ledger.risk(self.api.a,NOW)[0],0)
+        self.ledger.claim(9,day);self.ledger.confirm(9)
+        self.assertEqual(self.ledger.risk(self.api.a,NOW)[0],0)
     def test_real(self):
         self.api.a.trade_mode=2
         with self.assertRaises(BridgeError):self.run_step(True)
