@@ -14,7 +14,8 @@ CAPITAL = 3000.
 RISK = 3.
 DAY_LOSS = 15.
 DRAWDOWN = 60.
-MAX_TRADES = 5
+MAX_TRADES = 10
+MAX_POSITIONS = 2
 MAGIC = 26093005
 WIDTHS = dict(M5=300, M15=900, H1=3600, H4=14400, D1=86400)
 
@@ -94,7 +95,7 @@ class Ledger:
         if bad: raise BridgeError("Unresolved order submission: stop and reconcile manually")
         n = self.db.execute("SELECT count(*) FROM attempts WHERE day=?",(day,)).fetchone()[0]
         if s["daily"] or s["halted"] or n >= MAX_TRADES: return 0.,day
-        return max(0., min(RISK, DAY_LOSS-(s["start"]-equity), DRAWDOWN-(s["peak"]-equity),
+        return max(0., min(MAX_POSITIONS*RISK, DAY_LOSS-(s["start"]-equity), DRAWDOWN-(s["peak"]-equity),
                            DRAWDOWN-(CAPITAL-equity))),day
 
     def claim(self, bar, day):
@@ -121,17 +122,36 @@ class Executor:
             raise BridgeError("Automated trading disabled")
         return a
 
+    @staticmethod
+    def signature(positions):
+        return sorted((p.ticket,p.symbol,p.magic,p.type,p.volume,p.sl,p.tp) for p in positions)
+
+    def remaining_risk(self, positions, symbol, q):
+        total=0.
+        for p in positions:
+            if p.type not in (self.m.ORDER_TYPE_BUY,self.m.ORDER_TYPE_SELL):
+                raise BridgeError("Unknown position direction")
+            price=q.bid if p.type==self.m.ORDER_TYPE_BUY else q.ask
+            # Reserve at least entry-to-stop risk and current equity-to-stop risk.
+            values=[self.m.order_calc_profit(p.type,symbol,p.volume,start,p.sl)
+                    for start in (p.price_open,price)]
+            if any(v is None or not math.isfinite(v) for v in values):
+                raise BridgeError("Existing position risk unavailable")
+            total+=max(0.,-min(values))+self.cost
+        return total
+
     def step(self, symbol, now=None, provider=signal):
         m=self.m;live_clock=now is None;now=time.time() if live_clock else now
         a=self.guarded()
         positions,orders=m.positions_get(),m.orders_get()
         if positions is None or orders is None: raise BridgeError("Position/order query failed")
-        if positions or orders:
-            if orders or len(positions)!=1 or any(p.magic!=MAGIC or p.symbol!=symbol or not p.sl or not p.tp for p in positions):
-                raise BridgeError("Unexpected or unprotected position/order; inspect terminal")
-            self.ledger.risk(a,now)
-            return {"status":"HOLD","reason":"position_open"}
+        if orders or len(positions)>MAX_POSITIONS or any(p.magic!=MAGIC or p.symbol!=symbol or not p.sl or not p.tp for p in positions):
+            raise BridgeError("Unexpected or unprotected position/order; inspect terminal")
         risk,day=self.ledger.risk(a,now)
+        if len(positions)>=MAX_POSITIONS:
+            return {"status":"HOLD","reason":"position_limit"}
+        if positions and a.margin_mode!=m.ACCOUNT_MARGIN_MODE_RETAIL_HEDGING:
+            return {"status":"HOLD","reason":"second_position_requires_hedging"}
         if risk<=self.cost: return {"status":"HOLD","reason":"risk_brake"}
         if not 7<=datetime.fromtimestamp(now,timezone.utc).hour<20:
             return {"status":"HOLD","reason":"session"}
@@ -147,6 +167,10 @@ class Executor:
         if q is None or not all(math.isfinite(v) for v in (q.bid,q.ask,q.time_msc)) or not 0<q.bid<q.ask or not -2<=now-q.time_msc/1000<=5:
             return {"status":"HOLD","reason":"quote_stale"}
         if q.ask-q.bid>min(.50,atr*.20): return {"status":"HOLD","reason":"spread"}
+        if positions and any(p.type!=(m.ORDER_TYPE_BUY if side==1 else m.ORDER_TYPE_SELL) for p in positions):
+            return {"status":"HOLD","reason":"no_opposing_positions"}
+        risk=min(RISK,risk-self.remaining_risk(positions,symbol,q))
+        if risk<=self.cost: return {"status":"HOLD","reason":"aggregate_risk_brake"}
         if info.trade_exemode not in (m.SYMBOL_TRADE_EXECUTION_REQUEST,m.SYMBOL_TRADE_EXECUTION_INSTANT) and not info.filling_mode & 1:
             return {"status":"HOLD","reason":"FOK_unavailable"}
         volume=info.volume_min; tick=info.trade_tick_size; point=info.point
@@ -165,7 +189,7 @@ class Executor:
         margin=m.order_calc_margin(typ,symbol,volume,entry)
         if any(v is None or not math.isfinite(v) for v in (pnl,gain,margin)):
             raise BridgeError("Broker calculation failed")
-        if pnl>=0 or -pnl+self.cost>risk or gain-self.cost < -pnl+self.cost or not 0<margin<=min(150,a.margin_free):
+        if pnl>=0 or -pnl+self.cost>risk or gain-self.cost < -pnl+self.cost or not 0<margin<=min(150-a.margin,a.margin_free):
             return {"status":"HOLD","reason":"minimum_lot_or_cost_exceeds_limits"}
         req=dict(action=m.TRADE_ACTION_DEAL,symbol=symbol,volume=volume,type=typ,price=entry,
                  sl=sl,tp=tp,deviation=10,magic=MAGIC,comment="JEV demo MTF",
@@ -176,10 +200,11 @@ class Executor:
         result=dict(status="PREVIEW",signal=reason,side=side,volume=volume,stop=sl,target=tp,
                     estimated_risk_eur=round(-pnl+self.cost,2),estimated_gain_eur=round(gain-self.cost,2))
         if not self.armed: return result
-        self.guarded()
+        latest_account=self.guarded()
         # Last check immediately before submission; dedicated terminal required.
-        if m.positions_get()!=() or m.orders_get()!=():
-            raise BridgeError("Account not flat immediately before submission")
+        current=m.positions_get()
+        if current is None or self.signature(current)!=self.signature(positions) or m.orders_get()!=():
+            raise BridgeError("Account positions changed immediately before submission")
         fresh=m.symbol_info_tick(symbol)
         latest=time.time() if live_clock else now
         if (fresh is None or not all(math.isfinite(v) for v in (fresh.bid,fresh.ask,fresh.time_msc))
@@ -187,6 +212,10 @@ class Executor:
             or not 0<=latest-bar-300<=30 or fresh.ask-fresh.bid>min(.50,atr*.20)
             or abs((fresh.ask if side==1 else fresh.bid)-entry)>10*point):
             return {"status":"HOLD","reason":"quote_changed_before_send"}
+        latest_risk,latest_day=self.ledger.risk(latest_account,latest)
+        risk=min(risk,RISK,latest_risk-self.remaining_risk(current,symbol,fresh))
+        if latest_day!=day or -pnl+self.cost>risk or margin>min(150-latest_account.margin,latest_account.margin_free):
+            return {"status":"HOLD","reason":"risk_changed_before_send"}
         if not self.ledger.claim(bar,day): return {"status":"HOLD","reason":"signal_already_submitted"}
         self.guarded()
         sent=m.order_send(req)
@@ -195,9 +224,14 @@ class Executor:
         self.guarded()
         opened=m.positions_get()
         remaining=m.orders_get()
-        if opened is None or len(opened)!=1 or remaining!=():
+        known={p.ticket for p in positions}
+        if opened is None or len(opened)!=len(positions)+1 or remaining!=():
             raise BridgeError("Fill reconciliation inconclusive; inspect terminal")
-        p=opened[0]
+        existing=[p for p in opened if p.ticket in known]
+        added=[p for p in opened if p.ticket not in known]
+        if len(added)!=1 or self.signature(existing)!=self.signature(positions):
+            raise BridgeError("Existing positions changed or new fill ambiguous; inspect terminal")
+        p=added[0]
         if p.symbol!=symbol or p.magic!=MAGIC or abs(p.volume-volume)>1e-8 or abs(p.sl-sl)>tick/2 or abs(p.tp-tp)>tick/2:
             raise BridgeError("Fill or protection mismatch; inspect terminal immediately")
         if p.type!=typ:
