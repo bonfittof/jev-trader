@@ -12,11 +12,12 @@ from mt5_bridge import DemoBridge, BridgeError, write_snapshot, FRAMES
 
 CAPITAL = 3000.
 RISK = 3.
-DAY_LOSS = 15.
+DAY_LOSS = 30.
 DRAWDOWN = 60.
 MAX_TRADES = 10
 MAX_POSITIONS = 2
 MAGIC = 26093005
+PAUSE_FILE = Path('jev_pause.flag')
 WIDTHS = dict(M5=300, M15=900, H1=3600, H4=14400, D1=86400)
 
 
@@ -98,6 +99,14 @@ class Ledger:
         return max(0., min(MAX_POSITIONS*RISK, DAY_LOSS-(s["start"]-equity), DRAWDOWN-(s["peak"]-equity),
                            DRAWDOWN-(CAPITAL-equity))),day
 
+    def dashboard(self, equity):
+        row=self.db.execute("SELECT body FROM state WHERE id=1").fetchone()
+        if not row:return None
+        s=json.loads(row[0])
+        attempts=self.db.execute("SELECT count(*) FROM attempts WHERE day=?",(s["day"],)).fetchone()[0]
+        return dict(attempts=attempts,daily_drawdown=round(max(0.,s["start"]-equity),2),
+                    daily_brake=s["daily"],drawdown=round(max(0.,s["peak"]-equity),2),halted=s["halted"])
+
     def claim(self, bar, day):
         try:
             self.db.execute("INSERT INTO attempts VALUES(?,?,'pending')",(bar,day));self.db.commit()
@@ -153,6 +162,7 @@ class Executor:
         if positions and a.margin_mode!=m.ACCOUNT_MARGIN_MODE_RETAIL_HEDGING:
             return {"status":"HOLD","reason":"second_position_requires_hedging"}
         if risk<=self.cost: return {"status":"HOLD","reason":"risk_brake"}
+        if PAUSE_FILE.exists(): return {"status":"HOLD","reason":"dashboard_paused"}
         if not 7<=datetime.fromtimestamp(now,timezone.utc).hour<20:
             return {"status":"HOLD","reason":"session"}
         if not m.symbol_select(symbol,True): raise BridgeError("Symbol unavailable")
@@ -216,6 +226,7 @@ class Executor:
         risk=min(risk,RISK,latest_risk-self.remaining_risk(current,symbol,fresh))
         if latest_day!=day or -pnl+self.cost>risk or margin>min(150-latest_account.margin,latest_account.margin_free):
             return {"status":"HOLD","reason":"risk_changed_before_send"}
+        if PAUSE_FILE.exists(): return {"status":"HOLD","reason":"dashboard_paused"}
         if not self.ledger.claim(bar,day): return {"status":"HOLD","reason":"signal_already_submitted"}
         self.guarded()
         sent=m.order_send(req)
@@ -262,18 +273,26 @@ def main():
         if not mt5.initialize(): raise BridgeError("MT5 initialization failed")
         ledger=Ledger("jev_demo_orders.db" if args.arm_demo else ":memory:")
         e=Executor(mt5,ledger,args.account,args.server,args.cost_eur,args.arm_demo)
+        from mt5_telemetry import Telemetry
+        telemetry=Telemetry(mt5, MAGIC)
         while True:
             status=e.step(args.symbol)
+            account=e.guarded()
+            status.update(telemetry.snapshot(account,args.symbol))
+            status["risk_state"]=ledger.dashboard(account.equity)
+            e.guarded()
             status.update(mode="DEMO_ARMED" if args.arm_demo else "PREVIEW",
+                          limits=dict(capital=CAPITAL,daily_loss=DAY_LOSS,max_positions=MAX_POSITIONS,
+                                      max_attempts=MAX_TRADES,risk_per_trade=RISK,drawdown=DRAWDOWN),
                           timestamp_utc=datetime.now(timezone.utc).isoformat())
             write_snapshot("jev_demo_status.json",status);print(json.dumps(status),flush=True)
             if not args.watch: break
             time.sleep(2)
     except KeyboardInterrupt:
-        write_snapshot("jev_demo_status.json",{"status":"STOPPED","note":"Existing positions remain with broker SL/TP"})
+        write_snapshot("jev_demo_status.json",{"status":"STOPPED","timestamp_utc":datetime.now(timezone.utc).isoformat(),"note":"Existing positions remain with broker SL/TP"})
     except Exception as exc:
         msg=str(exc) if isinstance(exc,BridgeError) else type(exc).__name__
-        write_snapshot("jev_demo_status.json",{"status":"BLOCKED","error":msg})
+        write_snapshot("jev_demo_status.json",{"status":"BLOCKED","timestamp_utc":datetime.now(timezone.utc).isoformat(),"error":msg})
         p.exit(1,msg+"\n")
     finally:
         if ledger: ledger.db.close()
