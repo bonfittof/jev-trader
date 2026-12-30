@@ -73,7 +73,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.api.sent,1)
     def test_headroom_reserved(self):
         self.run_step(True)
-        self.api.a.equity=2987.
+        self.api.a.equity=2972.
         self.assertIn(self.next_step()["reason"],("aggregate_risk_brake","minimum_lot_or_cost_exceeds_limits"))
         self.assertEqual(self.api.sent,1)
     def test_daily_attempt_limit_ten(self):
@@ -83,6 +83,18 @@ class Tests(unittest.TestCase):
         self.assertGreater(self.ledger.risk(self.api.a,NOW)[0],0)
         self.ledger.claim(9,day);self.ledger.confirm(9)
         self.assertEqual(self.ledger.risk(self.api.a,NOW)[0],0)
+    def test_dashboard_pause(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as td:
+            flag=Path(td)/"jev_pause.flag"
+            flag.touch()
+            with patch("mt5_demo_executor.PAUSE_FILE",flag):
+                self.assertEqual(self.run_step(True)["reason"],"dashboard_paused")
+                self.assertEqual(self.api.sent,0)
+                flag.unlink()
+                self.assertEqual(self.run_step(True)["status"],"DEMO_ORDER_CONFIRMED")
     def test_real(self):
         self.api.a.trade_mode=2
         with self.assertRaises(BridgeError):self.run_step(True)
@@ -95,7 +107,7 @@ class Tests(unittest.TestCase):
         with self.assertRaises(BridgeError):self.run_step(True)
     def test_loss_brake(self):
         self.run_step()
-        self.api.a.equity=2985.
+        self.api.a.equity=2970.
         self.assertEqual(self.run_step(True)["reason"],"risk_brake")
     def test_drawdown_latched(self):
         self.run_step()
