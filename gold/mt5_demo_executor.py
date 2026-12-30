@@ -71,7 +71,8 @@ class Ledger:
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA synchronous=FULL")
         self.db.executescript("CREATE TABLE IF NOT EXISTS state (id INTEGER PRIMARY KEY, body TEXT);"
-                              "CREATE TABLE IF NOT EXISTS attempts (bar INTEGER PRIMARY KEY, day TEXT, status TEXT);")
+                              "CREATE TABLE IF NOT EXISTS attempts (bar INTEGER PRIMARY KEY, day TEXT, status TEXT);"
+                              "CREATE TABLE IF NOT EXISTS exit_actions (id INTEGER PRIMARY KEY, ticket INTEGER, action TEXT, reason TEXT, status TEXT);")
 
     def risk(self, account, now):
         day = datetime.fromtimestamp(now, timezone.utc).date().isoformat()
@@ -93,18 +94,28 @@ class Ledger:
         self.db.execute("INSERT OR REPLACE INTO state VALUES(1,?)",(json.dumps(s),))
         self.db.commit()
         bad = self.db.execute("SELECT 1 FROM attempts WHERE status!='confirmed' LIMIT 1").fetchone()
-        if bad: raise BridgeError("Unresolved order submission: stop and reconcile manually")
+        if bad or self.db.execute("SELECT 1 FROM exit_actions WHERE status!='confirmed' LIMIT 1").fetchone():
+            raise BridgeError("Unresolved order submission: stop and reconcile manually")
         n = self.db.execute("SELECT count(*) FROM attempts WHERE day=?",(day,)).fetchone()[0]
         if s["daily"] or s["halted"] or n >= MAX_TRADES: return 0.,day
         return max(0., min(MAX_POSITIONS*RISK, DAY_LOSS-(s["start"]-equity), DRAWDOWN-(s["peak"]-equity),
                            DRAWDOWN-(CAPITAL-equity))),day
+
+    def begin_exit(self,ticket,action,reason):
+        cur=self.db.execute("INSERT INTO exit_actions(ticket,action,reason,status) VALUES(?,?,?,'pending')",(ticket,action,reason))
+        self.db.commit()
+        return cur.lastrowid
+
+    def finish_exit(self,key):
+        self.db.execute("UPDATE exit_actions SET status='confirmed' WHERE id=?",(key,));self.db.commit()
 
     def dashboard(self, equity):
         row=self.db.execute("SELECT body FROM state WHERE id=1").fetchone()
         if not row:return None
         s=json.loads(row[0])
         attempts=self.db.execute("SELECT count(*) FROM attempts WHERE day=?",(s["day"],)).fetchone()[0]
-        return dict(attempts=attempts,daily_drawdown=round(max(0.,s["start"]-equity),2),
+        last=self.db.execute("SELECT action,reason,status FROM exit_actions ORDER BY id DESC LIMIT 1").fetchone()
+        return dict(last_exit=dict(zip(("action","reason","status"),last)) if last else None,attempts=attempts,daily_drawdown=round(max(0.,s["start"]-equity),2),
                     daily_brake=s["daily"],drawdown=round(max(0.,s["peak"]-equity),2),halted=s["halted"])
 
     def claim(self, bar, day):
@@ -119,10 +130,11 @@ class Ledger:
 
 
 class Executor:
-    def __init__(self, mt5, ledger, login, server, cost, armed=False):
+    def __init__(self, mt5, ledger, login, server, cost, armed=False, dynamic_exit=False):
         if not math.isfinite(cost) or cost < 0: raise ValueError("Invalid estimated round-trip cost")
         self.m, self.ledger, self.bridge = mt5, ledger, DemoBridge(mt5)
         self.expected, self.cost, self.armed = (login,server), cost, armed
+        self.dynamic_exit=dynamic_exit
 
     def guarded(self):
         a,t = self.bridge.account()
@@ -157,6 +169,10 @@ class Executor:
         if orders or len(positions)>MAX_POSITIONS or any(p.magic!=MAGIC or p.symbol!=symbol or not p.sl or not p.tp for p in positions):
             raise BridgeError("Unexpected or unprotected position/order; inspect terminal")
         risk,day=self.ledger.risk(a,now)
+        if self.dynamic_exit and positions:
+            from mt5_exit_engine import ExitEngine
+            exit_result=ExitEngine(self).manage(positions,symbol,now,live_clock)
+            if exit_result is not None:return exit_result
         if len(positions)>=MAX_POSITIONS:
             return {"status":"HOLD","reason":"position_limit"}
         if positions and a.margin_mode!=m.ACCOUNT_MARGIN_MODE_RETAIL_HEDGING:
@@ -262,6 +278,7 @@ def main():
     p.add_argument("--cost-eur",type=float,required=True,help="Estimated round-trip cost at minimum lot")
     p.add_argument("--symbol",default="XAUUSD")
     p.add_argument("--arm-demo",action="store_true",help="Explicitly enable experimental DEMO orders")
+    p.add_argument("--dynamic-exit",action="store_true",help="Opt in to experimental dynamic exits; preview unless demo armed")
     p.add_argument("--watch",action="store_true")
     args=p.parse_args()
     import MetaTrader5 as mt5
@@ -272,7 +289,7 @@ def main():
     try:
         if not mt5.initialize(): raise BridgeError("MT5 initialization failed")
         ledger=Ledger("jev_demo_orders.db" if args.arm_demo else ":memory:")
-        e=Executor(mt5,ledger,args.account,args.server,args.cost_eur,args.arm_demo)
+        e=Executor(mt5,ledger,args.account,args.server,args.cost_eur,args.arm_demo,args.dynamic_exit)
         from mt5_telemetry import Telemetry
         telemetry=Telemetry(mt5, MAGIC)
         while True:
@@ -282,6 +299,7 @@ def main():
             status["risk_state"]=ledger.dashboard(account.equity)
             e.guarded()
             status.update(mode="DEMO_ARMED" if args.arm_demo else "PREVIEW",
+                          exit_profile="DYNAMIC_EXPERIMENTAL" if args.dynamic_exit else "BROKER_SL_TP",
                           limits=dict(capital=CAPITAL,daily_loss=DAY_LOSS,max_positions=MAX_POSITIONS,
                                       max_attempts=MAX_TRADES,risk_per_trade=RISK,drawdown=DRAWDOWN),
                           timestamp_utc=datetime.now(timezone.utc).isoformat())
