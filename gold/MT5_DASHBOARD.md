@@ -3,7 +3,7 @@
 Dashboard responsive con dati del conto demo, stato dell'esecutore, equity
 campionata, P/L realizzato oggi/settimana/mese (UTC), posizioni JEV aperte e
 ultime 50 chiuse, win rate giornaliero, risk state e motivazione dell'ultima
-decisione. Nessuna cifra di trading di esempio viene inserita nella UI.
+decisione e ultimo intervento dinamico confermato. Nessuna cifra di trading di esempio viene inserita nella UI.
 
 ## Installazione
 Da una stessa cartella di lavoro (repository) nel Windows remoto:
@@ -45,6 +45,6 @@ Eseguire da root del repository:
 
     python -m unittest discover -s gold -p "test_mt5*.py" -v
 
-36 test tecnici con simulatore/interfaccia HTTP locale. JavaScript verificato
+48 test tecnici con simulatore/interfaccia HTTP locale. JavaScript verificato
 a livello sintattico; il browser grafico dell'ambiente di sviluppo non si
 avvia, quindi verifica visuale su iPad e collaudo con MT5 ancora necessari.
