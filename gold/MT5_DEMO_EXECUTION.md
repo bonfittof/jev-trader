@@ -14,10 +14,12 @@ I test sono tecnici con simulatore, non prove di redditività.
 - Nuova entrata soltanto su nuovo segnale, tra 07:00 e 20:00 UTC e con spread
   e quotazioni freschi. Nessuna riapertura forzata; non è una strategia di
   micro-target da 0,50–2 EUR. I risultati storici non giustificano quel target.
-- Un solo trade contemporaneo, massimo 5 tentativi giornalieri,
+- Fino a due posizioni contemporanee su conto hedging (una su netting),
+  nella stessa direzione e su segnali distinti, massimo 10 tentativi giornalieri,
   lotto minimo; rischio stimato non oltre EUR 3 incluso costo stimato
-  e riserva slippage. Stop e target sul server, target almeno pari al
-  rischio stimato dopo costi. Margine non oltre EUR 150.
+  e riserva slippage. Rischio aggregato stimato non oltre EUR 6,
+  subordinato al margine residuo dei freni. Stop e target sul server, target almeno pari al
+  rischio stimato dopo costi. Margine complessivo stimato non oltre EUR 150.
 - Stop a nuove entrate dopo EUR 15 di calo rispetto al riferimento
   giornaliero (UTC), EUR 60 di drawdown da picco osservato o dal capitale
   iniziale. Il riferimento giornaliero si aggiorna alla prima osservazione
@@ -59,5 +61,5 @@ I test sono tecnici con simulatore, non prove di redditività.
     python -m unittest discover -s gold -p "test_mt5*.py" -v
     python gold/paper_bot.py --self-test
 
-9 test del bridge + 16 dell'executor. Test di integrazione MT5 reale,
+9 test del bridge + 20 dell'executor. Test di integrazione MT5 reale,
 commissioni, latenza e dashboard sono ancora da effettuare.
